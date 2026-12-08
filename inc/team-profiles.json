@@ -1,0 +1,82 @@
+[
+  {
+    "key": "prince-moses-ogoke",
+    "name": "Prince Moses Ogoke",
+    "role": "MD/CEO GTVAFRIK GROUP",
+    "bio": "A Creative Media Specialist. Over 22+ years in Corporate Media Management.",
+    "photo": "prince-moses-ogoke.jpeg",
+    "order": 1
+  },
+  {
+    "key": "daniel-e-ogoke",
+    "name": "Daniel E. Ogoke",
+    "role": "Executive Director North African",
+    "bio": "With over 10+ years of experience in international partnerships and foreign market expansion, Daniel creates awareness, generates jobs, and drives sustainable growth.",
+    "photo": "daniel-e-ogoke.jpeg",
+    "order": 2
+  },
+  {
+    "key": "kevin-eluemunor",
+    "name": "KEVIN ELUEMUNOR fimc,cmc",
+    "role": "Chief Marketing Officer & Business Growth",
+    "bio": "Over 20+ years in Strategic Global Marketing that drives brand growth, partnerships, market expansion, commercial revenue, and sustainable results.",
+    "photo": "kevin-eluemunor.jpeg",
+    "order": 3
+  },
+  {
+    "key": "joel-akhilomen",
+    "name": "Joel Akhilomen",
+    "role": "Chief Media Technology Officer 'EMEA'",
+    "bio": "With over 10+ years in media/broadcast IT, international operations, cybersecurity, cloud, and team leadership in cross-cultural communication and languages.",
+    "photo": "joel-akhilomen.jpeg",
+    "order": 4
+  },
+  {
+    "key": "unyime-anietie",
+    "name": "Unyime Anietie",
+    "role": "Head, TV Programs",
+    "bio": "Skilled broadcast Journalist, TV & Radio host, public speaker, 10+ years Bilingual French-English Journalist and French Language Educator.",
+    "photo": "unyime-anietie.jpeg",
+    "order": 5
+  },
+  {
+    "key": "esther-tomo",
+    "name": "Esther Tomo",
+    "role": "Admin & Editorial Mgr",
+    "bio": "A Communication Executive with 5+ years experience across journalism, digital media, content strategy, and communications. Holds certifications in ALX Virtual Assistance, Google Hustle Academy, and Creators Corner.",
+    "photo": "esther-tomo.jpeg",
+    "order": 6
+  },
+  {
+    "key": "akinkunmi-b-alalade",
+    "name": "Akinkunmi B. Alalade",
+    "role": "Graphics and Brand Mgr",
+    "bio": "Expert in graphic design, brand identity and visual communication.",
+    "photo": "akinkunmi-b-alalade.jpeg",
+    "order": 7
+  },
+  {
+    "key": "afegbua-e-abdulsalami",
+    "name": "Afegbua E. Abdulsalami",
+    "role": "Lead Multimedia Editor",
+    "bio": "A Visual Effects Designer. Software Developer and AI Training Specialist with 3+ years of experience in web development, LLM evaluation, and client relations. He works with React.js, Python, Node.js, and JavaScript, with Cisco CCNA certification.",
+    "photo": "afegbua-e-abdulsalami.jpeg",
+    "order": 8
+  },
+  {
+    "key": "agbagwu-gloria-ifeoma",
+    "name": "Agbagwu Gloria Ifeoma",
+    "role": "Presenter/SM Mgr",
+    "bio": "1st Class honours in Mass Communication. Media personality & TV host. Skilled in scriptwriting, public speaking, media relations, social media management and audience engagement.",
+    "photo": "agbagwu-gloria-ifeoma.jpeg",
+    "order": 9
+  },
+  {
+    "key": "amaeze-victory-c",
+    "name": "Amaeze Victory C.",
+    "role": "Presenter",
+    "bio": "Professional Media Host with 4+ years of hosting experience. Skilled in program and event coordination, executive support, project management, operations, community engagement, content creation, and audience communication.",
+    "photo": "amaeze-victory-c.jpeg",
+    "order": 10
+  }
+]

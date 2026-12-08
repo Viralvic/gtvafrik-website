@@ -17,3 +17,32 @@
   document.querySelectorAll('footer *').forEach(function(el){if(el.childNodes.length===1&&el.firstChild.nodeType===3&&el.textContent.indexOf('Copyright © 2025')!==-1)el.textContent=el.textContent.replace('Copyright © 2025','Copyright © 2026');});
 }());
 
+
+(function(){
+  'use strict';
+  document.querySelectorAll('textarea[data-word-limit]').forEach(function(field){
+    var form=field.closest('form'), counter=field.parentElement.querySelector('[data-word-count]'), limit=Number(field.dataset.wordLimit);
+    function update(){
+      var value=field.value.trim(), count=value?value.split(/\s+/u).length:0;
+      field.setCustomValidity(count>limit?'Please keep your brief to '+limit+' words or fewer.':'');
+      if(counter)counter.textContent=count+' / '+limit+' words';
+    }
+    field.addEventListener('input',update);
+    form.addEventListener('submit',function(event){update();if(!field.checkValidity()){event.preventDefault();field.reportValidity();}});
+    update();
+  });
+})();
+(function(){
+  'use strict';
+  var dialog=document.querySelector('.gallery-lightbox'),links=Array.from(document.querySelectorAll('[data-gallery-image]'));
+  if(!dialog||!links.length||!dialog.showModal)return;
+  var active=0,opener=null,previousOverflow='';
+  function show(index){active=(index+links.length)%links.length;var link=links[active];dialog.querySelector('img').src=link.dataset.galleryImage;dialog.querySelector('img').alt=link.dataset.alt||'';dialog.querySelector('figcaption').textContent=(link.dataset.caption?link.dataset.caption+' · ':'')+(active+1)+' / '+links.length;}
+  links.forEach(function(link,index){link.addEventListener('click',function(e){e.preventDefault();opener=link;show(index);previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';dialog.showModal();});});
+  dialog.querySelector('.gallery-lightbox__close').addEventListener('click',function(){dialog.close();});
+  dialog.querySelector('[data-gallery-prev]').addEventListener('click',function(){show(active-1);});
+  dialog.querySelector('[data-gallery-next]').addEventListener('click',function(){show(active+1);});
+  dialog.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){e.preventDefault();show(active-1);}if(e.key==='ArrowRight'){e.preventDefault();show(active+1);}});
+  dialog.addEventListener('click',function(e){if(e.target===dialog)dialog.close();});
+  dialog.addEventListener('close',function(){document.body.style.overflow=previousOverflow;if(opener)opener.focus();});
+})();

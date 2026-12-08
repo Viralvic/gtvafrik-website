@@ -90,6 +90,10 @@ function gtvafrik_handle_contact() {
     $address = sanitize_text_field(wp_unslash($_POST['address'] ?? ''));
     $context = sanitize_key(wp_unslash($_POST['form_context'] ?? 'brief'));
     if (!$name || !is_email($email) || ('contact' !== $context && !$message)) wp_die('Please complete all required fields.');
+    if ('booking' === $context) {
+        if (!in_array($project, gtvafrik_booking_services(), true)) wp_die('Please select a service.');
+        if (gtvafrik_brief_word_count($message) > 50) wp_die('Please keep your brief to 50 words or fewer. Use your browser back button to edit it.');
+    }
     $subject = sprintf('%s from %s', 'contact' === $context ? 'Website contact' : 'Website brief', $name);
     $body = "Name: {$name}\nEmail: {$email}\nPhone: {$phone}\nAddress: {$address}\nProject: {$project}\n\n{$message}";
     wp_mail('info@gtvafrik.com', $subject, $body, ['Reply-To: ' . $name . ' <' . $email . '>']);
@@ -144,12 +148,12 @@ add_action('init', 'gtvafrik_ensure_legal_pages');
  */
 function gtvafrik_contact_form($heading = 'Booking desk') { ?>
     <form class="booking-form action-page__form" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" method="post">
-      <input type="hidden" name="action" value="gtvafrik_contact"><?php wp_nonce_field('gtvafrik_contact','gtvafrik_nonce'); ?>
+      <input type="hidden" name="action" value="gtvafrik_contact"><input type="hidden" name="form_context" value="booking"><?php wp_nonce_field('gtvafrik_contact','gtvafrik_nonce'); ?>
       <p class="eyebrow"><?php echo esc_html($heading); ?></p>
       <label>Your name<input name="name" required autocomplete="name" placeholder="Tell us what to call you"></label>
       <label>Email address<input name="email" type="email" required autocomplete="email" placeholder="you@company.com"></label>
-      <label>Project type<select name="project"><option>Brand & Campaign</option><option>Programming & Production</option><option>Advocacy & Impact</option><option>Media Partnership</option><option>General enquiry</option><option>Other</option></select></label>
-      <label>A little about the brief<textarea name="message" required rows="5" placeholder="What are we making matter?"></textarea></label>
+      <label>Service required<select name="project" required><option value="">Select a service</option><?php foreach (gtvafrik_booking_services() as $service) : ?><option value="<?php echo esc_attr($service); ?>"><?php echo esc_html($service); ?></option><?php endforeach; ?></select></label>
+      <label>Tell us what you need<textarea name="message" required rows="3" data-word-limit="50" aria-describedby="booking-word-count" placeholder="Briefly describe what you would like help with."></textarea><small id="booking-word-count" data-word-count aria-live="polite">0 / 50 words</small></label>
       <button class="button button--pill" type="submit">Send the brief <span aria-hidden="true">↗</span></button>
     </form>
 <?php }
@@ -352,3 +356,22 @@ function gtvafrik_update_showcase_content($post_id,$content) {
     wp_update_post(['ID'=>$post_id,'post_content'=>$content]);
     add_action('save_post','gtvafrik_save_showcase_meta');
 }
+
+/** Shared booking options and Unicode whitespace word count. */
+function gtvafrik_booking_services() {
+    return ['Brand and Communication Management', 'Media Production / Training', 'Social Content Strategy', 'Others'];
+}
+function gtvafrik_brief_word_count($message) {
+    return count(preg_split('/\s+/u', trim($message), -1, PREG_SPLIT_NO_EMPTY));
+}
+/** One navigation list for homepage, inner pages, desktop and mobile. */
+function gtvafrik_primary_links() {
+    $links = ['About'=>home_url('/about/'), 'Services'=>home_url('/#services'), 'Works'=>home_url('/past-work/'), 'Clients'=>home_url('/#clients'), 'Gallery'=>home_url('/gallery/'), 'Team'=>home_url('/team/'), 'News'=>gtvafrik_posts_page_url(), 'Contact'=>home_url('/contact-us/')];
+    foreach ($links as $label=>$url) {
+        echo '<li><a href="' . esc_url($url) . '">' . esc_html($label) . '</a></li>';
+    }
+}
+
+require_once get_template_directory() . '/inc/gallery.php';
+
+require_once get_template_directory() . '/inc/team-import.php';
