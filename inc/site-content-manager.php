@@ -2,192 +2,149 @@
 if (!defined('ABSPATH')) exit;
 
 function gtvafrik_site_content_defaults() {
+    $logo_rows = [
+        ['AAA-African-Achievers-Award.png','African Achievers Award'],['APC-All-Progressives-Congress.png','All Progressives Congress'],['Colective-Initiative.png','Collective Initiative'],['Dream-Spring-Microfinance.png','DreamSpring Microfinance'],['GSP-Hybrid-Power-Solution.svg','GSP Hybrid Power Solution'],['HyperCITY.jpg','HyperCITY'],['IEA-International-Energy-Agency-France.webp','International Energy Agency'],['INEC-Independent-National-Electoral-Commission.png','INEC'],['Kids-Windows-School.png','Kids Windows School'],['Ministry-of-Petroleum-Resources-and-Gas-NPR.svg','Ministry of Petroleum Resources and Gas'],['NCDC-North-Central-Development-Commission.jpg','North Central Development Commission'],['NEXCO-Elevators.jpg','NEXCO Elevators'],['NOA-National-Orientation-Agency.svg','National Orientation Agency'],['PDP-Peoples-Democratic-Party.png','Peoples Democratic Party'],['REA-Rural-Electrification-Agency.png','Rural Electrification Agency'],['SLOT-Nigeria.webp','SLOT Nigeria'],['SSANU-Senior-Staff-Association-of-Nigeria-Universities.png','SSANU'],['WOTCLEF-Women-Trafficking-and-Child-Labour-Eradication-Foundation.png','WOTCLEF'],['','TMG','Tinubu Mega Group'],
+    ];
+    $logos=[];
+    foreach ($logo_rows as $row) $logos[]=['image_id'=>0,'image_url'=>$row[0] ? gtvafrik_media_url($row[0]) : '','name'=>$row[1],'tagline'=>$row[2] ?? '','link'=>'','enabled'=>1];
+    $programming=[];
+    foreach (['01.png','02-EXAMPLE-2.png','02.png'] as $i=>$file) $programming[]=['image_id'=>0,'image_url'=>gtvafrik_media_url($file),'alt'=>'GTVAFRIK programming showcase '.($i+1),'link'=>''];
     return [
-        'home' => [
-            'hero_eyebrow' => 'On air from Africa to everywhere',
-            'hero_heading' => "Africa's\nstory.\nUncut,\nunstoppable.",
-            'hero_lede' => 'GTVAFRIK is the media, marketing and advocacy platform helping African businesses, startups and change-makers get seen worldwide.',
-            'hero_cta_text' => 'Book a Call',
-            'hero_cta_url' => home_url('/book-a-call/'),
-            'hero_reel_url' => 'https://gtvafrik.com/wp-content/uploads/2026/09/HEADER-SECTION.mov',
-            'hero_image_id' => 0,
-            'hero_stat_value' => '54',
-            'hero_stat_label' => "countries\nin frame",
+        'home'=>[
+            'hero_eyebrow'=>'On air from Africa to everywhere','hero_heading'=>"Africa's\nstory.\nUncut,\nunstoppable.",'hero_lede'=>'GTVAFRIK is the media, marketing and advocacy platform helping African businesses, startups and change-makers get seen worldwide.','hero_cta_text'=>'Book a Call','hero_cta_url'=>home_url('/book-a-call/'),'hero_reel_url'=>'https://gtvafrik.com/wp-content/uploads/2026/09/HEADER-SECTION.mov','hero_image_id'=>0,'hero_image_url'=>'','hero_stat_value'=>'54','hero_stat_label'=>"countries\nin frame",
+            'programming_eyebrow'=>'/ Programming','programming_heading'=>"The loudest\nroom is the one\nyou build.",'programming_items'=>$programming,
+            'work_eyebrow'=>'/ Proof of work','work_heading'=>'Works','work_copy'=>'Selected work across storytelling, original programming and destination media.','work_button_text'=>'View all past work','work_button_url'=>home_url('/past-work/'),
+            'brands_eyebrow'=>"/ Who we've built for",'brands_heading'=>"Across sectors.\nAcross the continent.",'brands_copy'=>"From boardrooms to newsrooms and stages, we've carried the signal for businesses, institutions and startups who needed the world to pay attention.",'brands_cta_text'=>'Working with your brand? Let’s talk.','brands_cta_url'=>home_url('/contact-us/'),'brands'=>$logos,
+            'trust_eyebrow'=>'/ Trust, with receipts','trust_heading'=>"Built to travel.\nTrusted to land.",'trust_copy'=>'The best work is generous: it makes room for more voices, gives partners a clear point of view and leaves people with something to do next.','trust_points'=>"Media\nCulture\nCommerce\nImpact\nDiaspora",'trust_image_id'=>0,'trust_image_url'=>'https://gtvafrik.com/wp-content/uploads/2026/09/Africa-logo-Built-to-travel.png','trust_image_alt'=>'Colourful patterned map of Africa',
+            'news_eyebrow'=>'/ From the newsroom','news_heading'=>'Stories, in progress.','news_link_text'=>'View all stories →','news_link_url'=>gtvafrik_posts_page_url(),
+            'team_eyebrow'=>'/ The people behind the work','team_heading'=>'Meet our team.','team_link_text'=>'Meet the full team ↗','team_link_url'=>home_url('/team/'),
+            'contact_eyebrow'=>'/ Start a conversation','contact_heading'=>"Let's put your\nstory on air.",'contact_copy'=>"Have a brief, a big question or just a spark? Send it through. We'll come back with a point of view.",'contact_email'=>'info@gtvafrik.com','contact_whatsapp'=>'https://wa.me/2348188059300',
         ],
-        'services' => [
-            'eyebrow' => '/ What we do',
-            'heading' => "Not just a message.\nA movement with momentum.",
-            'intro' => 'We work where culture, media and impact meet, building the strategy, stories and platforms that carry ideas further.',
-            'video_url' => 'https://gtvafrik.com/wp-content/uploads/2026/09/WHAT-WE-DO-SECTION-VIDEO.mp4',
-            'cards' => [
+        'services'=>[
+            'eyebrow'=>'/ What we do','heading'=>"Not just a message.\nA movement with momentum.",'intro'=>'We work where culture, media and impact meet, building the strategy, stories and platforms that carry ideas further.','video_url'=>'https://gtvafrik.com/wp-content/uploads/2026/09/WHAT-WE-DO-SECTION-VIDEO.mp4',
+            'cards'=>[
                 ['heading'=>'Make the signal impossible to miss.','tags'=>"Brand strategy\nCampaigns\nCreative direction",'description'=>'We turn sharp ideas into stories people stop for, across screens, cities and conversations.','url'=>''],
                 ['heading'=>'Give culture a bigger stage.','tags'=>"Original shows\nTalent partnerships\nLive production",'description'=>'From original formats to live moments, we build programming that puts African voices in the frame.','url'=>''],
                 ['heading'=>'Move people from aware to active.','tags'=>"Impact narratives\nPublic engagement\nMovement design",'description'=>'Advocacy with a pulse: human campaigns that make complex issues clear, urgent and actionable.','url'=>''],
             ],
-            'spotlights' => [
-                ['image_id'=>0,'alt'=>'We Are Active','url'=>'https://www.facebook.com/share/1DnvGBMPUE/?mibextid=wwXIfr','action'=>'link'],
-                ['image_id'=>0,'alt'=>'Who We Are','url'=>'https://www.facebook.com/share/1DnvGBMPUE/?mibextid=wwXIfr','action'=>'link'],
-                ['image_id'=>0,'alt'=>'Our Pillars','url'=>'','action'=>'modal'],
+            'spotlights'=>[
+                ['image_id'=>0,'image_url'=>gtvafrik_media_url('1.jpg'),'alt'=>'We Are Active','url'=>'https://www.facebook.com/share/1DnvGBMPUE/?mibextid=wwXIfr','action'=>'link'],
+                ['image_id'=>0,'image_url'=>gtvafrik_media_url('2.jpg'),'alt'=>'Who We Are','url'=>'https://www.facebook.com/share/1DnvGBMPUE/?mibextid=wwXIfr','action'=>'link'],
+                ['image_id'=>0,'image_url'=>gtvafrik_media_url('3.jpg'),'alt'=>'Our Pillars','url'=>'','action'=>'modal'],
             ],
         ],
     ];
 }
 
 function gtvafrik_site_content() {
-    $saved = get_option('gtvafrik_site_content', []);
-    return array_replace_recursive(gtvafrik_site_content_defaults(), is_array($saved) ? $saved : []);
+    $defaults=gtvafrik_site_content_defaults(); $saved=get_option('gtvafrik_site_content',[]);
+    $content=array_replace_recursive($defaults,is_array($saved)?$saved:[]);
+    foreach (['home'=>['brands','programming_items'],'services'=>['spotlights']] as $group=>$repeaters) foreach ($repeaters as $key) {
+        $content[$group][$key]=isset($saved[$group][$key])&&is_array($saved[$group][$key])?array_values($saved[$group][$key]):$defaults[$group][$key];
+    }
+    return $content;
+}
+
+function gtvafrik_site_content_sanitize_rows($rows,$kind) {
+    if (!is_array($rows)) return [];
+    $out=[];
+    foreach (array_slice($rows,0,40) as $row) {
+        if (!is_array($row)) continue;
+        if ('brand'===$kind) {
+            $name=sanitize_text_field(wp_unslash($row['name']??'')); $url=esc_url_raw(wp_unslash($row['image_url']??'')); $id=absint($row['image_id']??0); $link=esc_url_raw(wp_unslash($row['link']??'')); $tagline=sanitize_text_field(wp_unslash($row['tagline']??''));
+            if (!$name && !$url && !$id) continue;
+            $out[]=['image_id'=>$id,'image_url'=>$url,'name'=>$name,'tagline'=>$tagline,'link'=>$link,'enabled'=>empty($row['enabled'])?0:1];
+        } elseif ('programming'===$kind) {
+            $url=esc_url_raw(wp_unslash($row['image_url']??'')); $id=absint($row['image_id']??0); if (!$url&&!$id) continue;
+            $out[]=['image_id'=>$id,'image_url'=>$url,'alt'=>sanitize_text_field(wp_unslash($row['alt']??'')),'link'=>esc_url_raw(wp_unslash($row['link']??''))];
+        } elseif ('spotlight'===$kind) {
+            $url=esc_url_raw(wp_unslash($row['image_url']??'')); $id=absint($row['image_id']??0); $action=in_array($row['action']??'',['link','modal','none'],true)?$row['action']:'none';
+            $out[]=['image_id'=>$id,'image_url'=>$url,'alt'=>sanitize_text_field(wp_unslash($row['alt']??'')),'url'=>esc_url_raw(wp_unslash($row['url']??'')),'action'=>$action];
+        }
+    }
+    return $out;
 }
 
 function gtvafrik_sanitize_site_content($input) {
-    $defaults = gtvafrik_site_content_defaults();
-    if (!is_array($input)) return $defaults;
-    $clean = $defaults;
-    $text_fields = [
-        'home' => ['hero_eyebrow','hero_cta_text','hero_stat_value'],
-        'services' => ['eyebrow'],
-    ];
-    foreach ($text_fields as $group => $fields) {
-        foreach ($fields as $field) {
-            if (isset($input[$group][$field]) && is_scalar($input[$group][$field])) $clean[$group][$field] = sanitize_text_field(wp_unslash($input[$group][$field]));
-        }
-    }
-    $textarea_fields = [
-        'home' => ['hero_heading','hero_lede','hero_stat_label'],
-        'services' => ['heading','intro'],
-    ];
-    foreach ($textarea_fields as $group => $fields) {
-        foreach ($fields as $field) {
-            if (isset($input[$group][$field]) && is_string($input[$group][$field])) $clean[$group][$field] = sanitize_textarea_field(wp_unslash($input[$group][$field]));
-        }
-    }
-    foreach ([['home','hero_cta_url'],['home','hero_reel_url'],['services','video_url']] as $pair) {
-        [$group,$field] = $pair;
-        if (isset($input[$group][$field]) && is_string($input[$group][$field])) $clean[$group][$field] = esc_url_raw(wp_unslash($input[$group][$field]));
-    }
-    if (isset($input['home']['hero_image_id'])) $clean['home']['hero_image_id'] = absint($input['home']['hero_image_id']);
+    $defaults=gtvafrik_site_content_defaults(); if (!is_array($input)) return $defaults; $clean=$defaults;
+    $text_fields=['hero_eyebrow','hero_cta_text','hero_stat_value','programming_eyebrow','work_eyebrow','work_heading','work_button_text','brands_eyebrow','brands_cta_text','trust_eyebrow','trust_image_alt','news_eyebrow','news_heading','news_link_text','team_eyebrow','team_heading','team_link_text','contact_eyebrow','contact_email'];
+    foreach ($text_fields as $field) if (isset($input['home'][$field])&&is_scalar($input['home'][$field])) $clean['home'][$field]=sanitize_text_field(wp_unslash($input['home'][$field]));
+    $area_fields=['hero_heading','hero_lede','hero_stat_label','programming_heading','work_copy','brands_heading','brands_copy','trust_heading','trust_copy','trust_points','contact_heading','contact_copy'];
+    foreach ($area_fields as $field) if (isset($input['home'][$field])&&is_string($input['home'][$field])) $clean['home'][$field]=sanitize_textarea_field(wp_unslash($input['home'][$field]));
+    foreach (['hero_cta_url','hero_reel_url','hero_image_url','work_button_url','brands_cta_url','trust_image_url','news_link_url','team_link_url','contact_whatsapp'] as $field) if (isset($input['home'][$field])&&is_string($input['home'][$field])) $clean['home'][$field]=esc_url_raw(wp_unslash($input['home'][$field]));
+    if (isset($input['home']['hero_image_id'])) $clean['home']['hero_image_id']=absint($input['home']['hero_image_id']);
+    if (isset($input['home']['trust_image_id'])) $clean['home']['trust_image_id']=absint($input['home']['trust_image_id']);
+    $clean['home']['brands']=gtvafrik_site_content_sanitize_rows($input['home']['brands']??[],'brand');
+    $clean['home']['programming_items']=gtvafrik_site_content_sanitize_rows($input['home']['programming_items']??[],'programming');
 
-    if (isset($input['services']['cards']) && is_array($input['services']['cards'])) {
-        foreach ($clean['services']['cards'] as $index => $defaults_for_card) {
-            $card = $input['services']['cards'][$index] ?? [];
-            if (!is_array($card)) continue;
-            foreach (['heading','description'] as $field) {
-                if (isset($card[$field]) && is_scalar($card[$field])) $clean['services']['cards'][$index][$field] = sanitize_text_field(wp_unslash($card[$field]));
-            }
-            if (isset($card['tags']) && is_string($card['tags'])) $clean['services']['cards'][$index]['tags'] = sanitize_textarea_field(wp_unslash($card['tags']));
-            if (isset($card['url']) && is_string($card['url'])) $clean['services']['cards'][$index]['url'] = esc_url_raw(wp_unslash($card['url']));
-        }
+    foreach (['eyebrow'] as $field) if (isset($input['services'][$field])&&is_scalar($input['services'][$field])) $clean['services'][$field]=sanitize_text_field(wp_unslash($input['services'][$field]));
+    foreach (['heading','intro'] as $field) if (isset($input['services'][$field])&&is_string($input['services'][$field])) $clean['services'][$field]=sanitize_textarea_field(wp_unslash($input['services'][$field]));
+    if (isset($input['services']['video_url'])&&is_string($input['services']['video_url'])) $clean['services']['video_url']=esc_url_raw(wp_unslash($input['services']['video_url']));
+    if (isset($input['services']['cards'])&&is_array($input['services']['cards'])) foreach ($clean['services']['cards'] as $i=>$default) {
+        $card=$input['services']['cards'][$i]??[]; if (!is_array($card)) continue;
+        foreach (['heading','description'] as $field) if (isset($card[$field])) $clean['services']['cards'][$i][$field]=sanitize_text_field(wp_unslash($card[$field]));
+        if (isset($card['tags'])) $clean['services']['cards'][$i]['tags']=sanitize_textarea_field(wp_unslash($card['tags']));
+        if (isset($card['url'])) $clean['services']['cards'][$i]['url']=esc_url_raw(wp_unslash($card['url']));
     }
-    if (isset($input['services']['spotlights']) && is_array($input['services']['spotlights'])) {
-        foreach ($clean['services']['spotlights'] as $index => $defaults_for_spotlight) {
-            $spotlight = $input['services']['spotlights'][$index] ?? [];
-            if (!is_array($spotlight)) continue;
-            if (isset($spotlight['image_id'])) $clean['services']['spotlights'][$index]['image_id'] = absint($spotlight['image_id']);
-            if (isset($spotlight['alt']) && is_scalar($spotlight['alt'])) $clean['services']['spotlights'][$index]['alt'] = sanitize_text_field(wp_unslash($spotlight['alt']));
-            if (isset($spotlight['url']) && is_string($spotlight['url'])) $clean['services']['spotlights'][$index]['url'] = esc_url_raw(wp_unslash($spotlight['url']));
-            if (isset($spotlight['action']) && in_array($spotlight['action'], ['link','modal','none'], true)) $clean['services']['spotlights'][$index]['action'] = $spotlight['action'];
-        }
-    }
+    $clean['services']['spotlights']=gtvafrik_site_content_sanitize_rows($input['services']['spotlights']??[],'spotlight');
     return $clean;
 }
 
-function gtvafrik_site_content_menu() {
-    add_menu_page('GTVAFRIK Site Content','Site Content','edit_pages','gtvafrik-site-content','gtvafrik_site_content_admin','dashicons-edit-page',26);
-}
-add_action('admin_menu','gtvafrik_site_content_menu');
+add_action('admin_menu',function(){add_menu_page('GTVAFRIK Content Studio','Content Studio','edit_pages','gtvafrik-site-content','gtvafrik_site_content_admin','dashicons-edit-page',26);});
+add_action('admin_init',function(){register_setting('gtvafrik_site_content_group','gtvafrik_site_content',['type'=>'array','sanitize_callback'=>'gtvafrik_sanitize_site_content','default'=>gtvafrik_site_content_defaults()]);});
+add_filter('option_page_capability_gtvafrik_site_content_group',function(){return 'edit_pages';});
+add_action('admin_enqueue_scripts',function($hook){if('toplevel_page_gtvafrik-site-content'!==$hook)return;wp_enqueue_media();wp_enqueue_script('gtvafrik-content-manager',get_template_directory_uri().'/assets/js/content-manager-admin.js',[],wp_get_theme()->get('Version'),true);wp_enqueue_style('gtvafrik-content-manager',get_template_directory_uri().'/assets/css/content-manager-admin.css',[],wp_get_theme()->get('Version'));});
 
-function gtvafrik_site_content_register() {
-    register_setting('gtvafrik_site_content_group','gtvafrik_site_content',[
-        'type'=>'array',
-        'sanitize_callback'=>'gtvafrik_sanitize_site_content',
-        'default'=>gtvafrik_site_content_defaults(),
-    ]);
-}
-add_action('admin_init','gtvafrik_site_content_register');
-add_filter('option_page_capability_gtvafrik_site_content_group',function(){ return 'edit_pages'; });
+function gtvafrik_sc_name($path){return 'gtvafrik_site_content['.implode('][',$path).']';}
+function gtvafrik_sc_text($path,$label,$value,$hint=''){$name=gtvafrik_sc_name($path);printf('<label class="gtv-content-field"><span>%s</span><input type="text" name="%s" value="%s">%s</label>',esc_html($label),esc_attr($name),esc_attr($value),$hint?'<small>'.esc_html($hint).'</small>':'');}
+function gtvafrik_sc_url($path,$label,$value,$hint=''){$name=gtvafrik_sc_name($path);printf('<label class="gtv-content-field"><span>%s</span><input type="url" name="%s" value="%s" placeholder="https://…">%s</label>',esc_html($label),esc_attr($name),esc_attr($value),$hint?'<small>'.esc_html($hint).'</small>':'');}
+function gtvafrik_sc_area($path,$label,$value,$rows=3,$hint=''){$name=gtvafrik_sc_name($path);printf('<label class="gtv-content-field"><span>%s</span><textarea rows="%d" name="%s">%s</textarea>%s</label>',esc_html($label),(int)$rows,esc_attr($name),esc_textarea($value),$hint?'<small>'.esc_html($hint).'</small>':'');}
+function gtvafrik_sc_image($id_path,$url_path,$label,$id,$url){$id_name=gtvafrik_sc_name($id_path);$url_name=gtvafrik_sc_name($url_path);$preview=$id?wp_get_attachment_image_url($id,'medium'):$url;printf('<div class="gtv-content-field gtv-content-image"><span>%s</span><input type="hidden" name="%s" value="%d" data-gtv-media-id><input type="url" name="%s" value="%s" placeholder="Or paste an image URL" data-gtv-media-url><div class="gtv-content-image__preview" data-gtv-media-preview>%s</div><button type="button" class="button" data-gtv-media-select data-media-type="image">Choose image</button><button type="button" class="button-link-delete" data-gtv-media-remove>Clear image</button></div>',esc_html($label),esc_attr($id_name),(int)$id,esc_attr($url_name),esc_attr($url),$preview?'<img src="'.esc_url($preview).'" alt="">':'<span>No image selected</span>');}
+function gtvafrik_sc_section($id,$number,$title,$description,$open=false){printf('<details class="gtv-content-section" id="%s"%s><summary><span class="gtv-content-section__number">%s</span><span class="gtv-content-section__label"><strong>%s</strong><small>%s</small></span><span class="gtv-content-section__chevron" aria-hidden="true">⌄</span></summary><div class="gtv-content-section__body">',$id,$open?' open':'',esc_html($number),esc_html($title),esc_html($description));}
 
-function gtvafrik_site_content_admin_assets($hook) {
-    if ('toplevel_page_gtvafrik-site-content' !== $hook) return;
-    wp_enqueue_media();
-    wp_enqueue_script('gtvafrik-content-manager',get_template_directory_uri().'/assets/js/content-manager-admin.js',[],wp_get_theme()->get('Version'),true);
-    wp_enqueue_style('gtvafrik-content-manager',get_template_directory_uri().'/assets/css/content-manager-admin.css',[],wp_get_theme()->get('Version'));
-}
-add_action('admin_enqueue_scripts','gtvafrik_site_content_admin_assets');
-
-function gtvafrik_site_content_text_field($group,$field,$label,$value,$description='') {
-    $name = 'gtvafrik_site_content['.$group.']['.$field.']';
-    printf('<label class="gtv-content-field"><span>%s</span><input class="regular-text" type="text" name="%s" value="%s">%s</label>',esc_html($label),esc_attr($name),esc_attr($value),$description ? '<small>'.esc_html($description).'</small>' : '');
-}
-
-function gtvafrik_site_content_textarea($group,$field,$label,$value,$description='',$rows=3) {
-    $name = 'gtvafrik_site_content['.$group.']['.$field.']';
-    printf('<label class="gtv-content-field"><span>%s</span><textarea class="large-text" rows="%d" name="%s">%s</textarea>%s</label>',esc_html($label),(int)$rows,esc_attr($name),esc_textarea($value),$description ? '<small>'.esc_html($description).'</small>' : '');
-}
-
-function gtvafrik_site_content_url_field($group,$field,$label,$value,$description='') {
-    $name = 'gtvafrik_site_content['.$group.']['.$field.']';
-    printf('<label class="gtv-content-field"><span>%s</span><input class="large-text" type="url" name="%s" value="%s" placeholder="https://…">%s</label>',esc_html($label),esc_attr($name),esc_attr($value),$description ? '<small>'.esc_html($description).'</small>' : '');
-}
-
-function gtvafrik_site_content_image_field($group,$field,$label,$value) {
-    $name = 'gtvafrik_site_content['.$group.']['.$field.']';
-    $preview = $value ? wp_get_attachment_image_url($value,'medium') : '';
-    printf('<div class="gtv-content-field gtv-content-image"><span>%s</span><input type="hidden" name="%s" value="%d" data-gtv-media-id><div class="gtv-content-image__preview" data-gtv-media-preview>%s</div><div><button type="button" class="button" data-gtv-media-select data-media-type="image">Select image</button> <button type="button" class="button-link-delete" data-gtv-media-remove>Remove</button></div></div>',esc_html($label),esc_attr($name),(int)$value,$preview ? '<img src="'.esc_url($preview).'" alt="">' : '<span>No image selected</span>');
-}
-
-function gtvafrik_site_content_admin() {
-    if (!current_user_can('edit_pages')) wp_die('You do not have permission to edit site content.');
-    $content = gtvafrik_site_content();
-    $about = get_page_by_path('about',OBJECT,'page');
-    $about_url = $about ? get_edit_post_link($about->ID,'url') : admin_url('post-new.php?post_type=page'); ?>
+function gtvafrik_site_content_admin(){
+    if(!current_user_can('edit_pages'))wp_die('You do not have permission to edit site content.');
+    $c=gtvafrik_site_content();$about=get_page_by_path('about',OBJECT,'page');$about_url=$about?get_edit_post_link($about->ID,'url'):admin_url('post-new.php?post_type=page'); ?>
     <div class="wrap gtv-content-manager">
-      <header class="gtv-content-manager__header"><div><p>GTVAFRIK / CONTENT STUDIO</p><h1>Site Content</h1><p>Edit the homepage hero and services section. Images are selected from the Media Library; About is edited with the standard WordPress page editor.</p></div><a class="button" href="<?php echo esc_url(home_url('/')); ?>" target="_blank" rel="noopener">View website ↗</a></header>
-      <?php settings_errors(); ?>
-      <nav class="gtv-content-manager__nav" aria-label="Content sections"><a href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a></nav>
-      <form action="options.php" method="post">
-        <?php settings_fields('gtvafrik_site_content_group'); ?>
-        <section class="gtv-content-panel" id="home"><div class="gtv-content-panel__heading"><div><p>01 / HOME</p><h2>Homepage hero</h2></div><span>Headline, call-to-action and hero media</span></div>
-          <div class="gtv-content-fields">
-            <?php gtvafrik_site_content_text_field('home','hero_eyebrow','Eyebrow',$content['home']['hero_eyebrow']); ?>
-            <?php gtvafrik_site_content_textarea('home','hero_heading','Main heading (one line per row)',$content['home']['hero_heading'],'The last two lines receive the theme’s highlight colors.',4); ?>
-            <?php gtvafrik_site_content_textarea('home','hero_lede','Short introduction',$content['home']['hero_lede'],'Keep this concise for the homepage hero.',3); ?>
-            <?php gtvafrik_site_content_text_field('home','hero_cta_text','Button label',$content['home']['hero_cta_text']); ?>
-            <?php gtvafrik_site_content_url_field('home','hero_cta_url','Button link',$content['home']['hero_cta_url']); ?>
-            <?php gtvafrik_site_content_url_field('home','hero_reel_url','Hero reel video URL',$content['home']['hero_reel_url'],'Paste a WordPress Media Library video URL.'); ?>
-            <?php gtvafrik_site_content_image_field('home','hero_image_id','Hero image fallback',$content['home']['hero_image_id']); ?>
-            <?php gtvafrik_site_content_text_field('home','hero_stat_value','Hero statistic',$content['home']['hero_stat_value']); ?>
-            <?php gtvafrik_site_content_textarea('home','hero_stat_label','Statistic label',$content['home']['hero_stat_label'],'One line per row.',2); ?>
-          </div>
-        </section>
-        <section class="gtv-content-panel" id="services"><div class="gtv-content-panel__heading"><div><p>02 / SERVICES</p><h2>What we do</h2></div><span>Section copy, video, service cards and linked images</span></div>
-          <div class="gtv-content-fields">
-            <?php gtvafrik_site_content_text_field('services','eyebrow','Section label',$content['services']['eyebrow']); ?>
-            <?php gtvafrik_site_content_textarea('services','heading','Section heading (one line per row)',$content['services']['heading'],'The final line is highlighted.',2); ?>
-            <?php gtvafrik_site_content_textarea('services','intro','Section introduction',$content['services']['intro']); ?>
-            <?php gtvafrik_site_content_url_field('services','video_url','Section video URL',$content['services']['video_url'],'Paste a WordPress Media Library video URL.'); ?>
-          </div>
-          <div class="gtv-content-card-grid">
-          <?php foreach ($content['services']['cards'] as $index=>$card) : ?>
-            <article class="gtv-content-card"><p>Service <?php echo esc_html(str_pad((string)($index+1),2,'0',STR_PAD_LEFT)); ?></p><h3>Service card</h3>
-              <?php gtvafrik_site_content_text_field('services','cards]['.$index.'][heading','Heading',$card['heading']); ?>
-              <?php gtvafrik_site_content_textarea('services','cards]['.$index.'][tags','Tags (one per row)',$card['tags'],'',3); ?>
-              <?php gtvafrik_site_content_textarea('services','cards]['.$index.'][description','Description',$card['description']); ?>
-              <?php gtvafrik_site_content_url_field('services','cards]['.$index.'][url','Optional link',$card['url'],'Leave blank for no link.'); ?>
-            </article>
-          <?php endforeach; ?>
-          </div>
-          <div class="gtv-content-card-grid gtv-content-card-grid--media">
-          <?php foreach ($content['services']['spotlights'] as $index=>$spotlight) : ?>
-            <article class="gtv-content-card"><p>Image link <?php echo esc_html(str_pad((string)($index+1),2,'0',STR_PAD_LEFT)); ?></p><h3>What We Do carousel</h3>
-              <?php gtvafrik_site_content_image_field('services','spotlights]['.$index.'][image_id','Image',$spotlight['image_id']); ?>
-              <?php gtvafrik_site_content_text_field('services','spotlights]['.$index.'][alt','Image description',$spotlight['alt']); ?>
-              <?php gtvafrik_site_content_url_field('services','spotlights]['.$index.'][url','Link URL',$spotlight['url'],'Used when “Open action” is set to Link.'); ?>
-              <label class="gtv-content-field"><span>Open action</span><select name="gtvafrik_site_content[services][spotlights][<?php echo (int)$index; ?>][action]"><option value="link" <?php selected($spotlight['action'],'link'); ?>>Open link</option><option value="modal" <?php selected($spotlight['action'],'modal'); ?>>Open Our Pillars pop-up</option><option value="none" <?php selected($spotlight['action'],'none'); ?>>Image only</option></select></label>
-            </article>
-          <?php endforeach; ?>
-          </div>
-        </section>
-        <section class="gtv-content-panel gtv-content-panel--about" id="about"><div class="gtv-content-panel__heading"><div><p>03 / ABOUT</p><h2>About page</h2></div><span>Use the WordPress page editor for the full page</span></div><p>Edit headings, paragraphs, images and links in the page editor. Your existing About page content is already managed there.</p><a class="button button-primary" href="<?php echo esc_url($about_url); ?>">Edit About page ↗</a></section>
-        <?php submit_button('Save site content','primary large','submit',false); ?>
+      <header class="gtv-content-manager__header"><div><p>GTVAFRIK / CONTENT STUDIO</p><h1>Manage website content</h1><p>Choose a page, open the section you want, make your change, then save once.</p></div><a class="button" href="<?php echo esc_url(home_url('/')); ?>" target="_blank" rel="noopener">View website ↗</a></header>
+      <?php settings_errors(); ?><nav class="gtv-content-manager__nav" aria-label="Website pages"><a href="#home-page">Home page</a><a href="#services-page">Services section</a><a href="#about-page">About page</a></nav>
+      <form action="options.php" method="post"><?php settings_fields('gtvafrik_site_content_group'); ?>
+      <section class="gtv-content-page" id="home-page"><header><span>PAGE 01</span><h2>Home page</h2><p>These sections appear on your homepage. Work cards and team profiles have their own menus.</p></header>
+        <?php gtvafrik_sc_section('home-hero','01','Hero','Heading, intro, video or image, and main button',true); ?><div class="gtv-content-fields">
+          <?php gtvafrik_sc_text(['home','hero_eyebrow'],'Small label',$c['home']['hero_eyebrow']); ?>
+          <?php gtvafrik_sc_area(['home','hero_heading'],'Main heading — put each line on a new row',$c['home']['hero_heading'],4); ?>
+          <?php gtvafrik_sc_area(['home','hero_lede'],'Introduction',$c['home']['hero_lede']); ?>
+          <?php gtvafrik_sc_text(['home','hero_cta_text'],'Button text',$c['home']['hero_cta_text']); ?>
+          <?php gtvafrik_sc_url(['home','hero_cta_url'],'Button link',$c['home']['hero_cta_url']); ?>
+          <?php gtvafrik_sc_url(['home','hero_reel_url'],'Hero video URL',$c['home']['hero_reel_url'],'Paste the URL from the Media Library. Leave blank to use the image below.'); ?>
+          <?php gtvafrik_sc_image(['home','hero_image_id'],['home','hero_image_url'],'Hero image',$c['home']['hero_image_id'],$c['home']['hero_image_url']??''); ?>
+          <?php gtvafrik_sc_text(['home','hero_stat_value'],'Large statistic',$c['home']['hero_stat_value']); ?>
+          <?php gtvafrik_sc_area(['home','hero_stat_label'],'Statistic label',$c['home']['hero_stat_label'],2); ?>
+        </div></div></details>
+        <?php gtvafrik_sc_section('home-programming','02','Programming carousel','Section heading and the images, alt text, and links in the carousel'); ?><div class="gtv-content-fields"><div class="gtv-content-field gtv-content-field--full"><?php gtvafrik_sc_text(['home','programming_eyebrow'],'Small label',$c['home']['programming_eyebrow']); ?><?php gtvafrik_sc_area(['home','programming_heading'],'Section heading',$c['home']['programming_heading'],3); ?></div></div><div class="gtv-content-row-list" data-repeater="programming">
+          <?php foreach($c['home']['programming_items'] as $i=>$slide): ?><article class="gtv-content-row"><header><strong>Slide <?php echo (int)($i+1); ?></strong><button type="button" class="button-link-delete" data-remove-row>Remove</button></header><input type="hidden" name="gtvafrik_site_content[home][programming_items][<?php echo (int)$i; ?>][image_id]" value="<?php echo (int)$slide['image_id']; ?>" data-gtv-media-id><label class="gtv-content-field"><span>Image URL or choose from Media Library</span><div class="gtv-content-inline"><input type="url" name="gtvafrik_site_content[home][programming_items][<?php echo (int)$i; ?>][image_url]" value="<?php echo esc_attr($slide['image_url']); ?>" data-gtv-media-url><button class="button" type="button" data-gtv-media-select data-media-type="image">Choose image</button></div><div class="gtv-content-image__preview" data-gtv-media-preview><?php echo $slide['image_url']?'<img src="'.esc_url($slide['image_url']).'" alt="">':'<span>No image selected</span>'; ?></div></label><div class="gtv-content-fields gtv-content-fields--compact"><?php gtvafrik_sc_text(['home','programming_items',$i,'alt'],'Image description',$slide['alt']); ?><?php gtvafrik_sc_url(['home','programming_items',$i,'link'],'Optional slide link',$slide['link']); ?></div></article><?php endforeach; ?>
+        </div><button type="button" class="button" data-add-row="programming">Add carousel image</button></div></details>
+        <?php gtvafrik_sc_section('home-work','03','Works section','Heading and the link to the full work list'); ?><div class="gtv-content-fields"><?php gtvafrik_sc_text(['home','work_eyebrow'],'Small label',$c['home']['work_eyebrow']); ?><?php gtvafrik_sc_text(['home','work_heading'],'Section heading',$c['home']['work_heading']); ?><?php gtvafrik_sc_area(['home','work_copy'],'Short introduction',$c['home']['work_copy']); ?><?php gtvafrik_sc_text(['home','work_button_text'],'Button text',$c['home']['work_button_text']); ?><?php gtvafrik_sc_url(['home','work_button_url'],'Button link',$c['home']['work_button_url']); ?></div><p class="gtv-content-hint">To add or edit the work cards themselves, use <a href="<?php echo esc_url(admin_url('edit.php?post_type=gtv_work')); ?>">Past Work</a>.</p></div></details>
+        <?php gtvafrik_sc_section('home-brands','04','Across sectors — client logos','Edit the section copy, logo images, display names, and click-through links',true); ?><div class="gtv-content-fields"><?php gtvafrik_sc_text(['home','brands_eyebrow'],'Small label',$c['home']['brands_eyebrow']); ?><?php gtvafrik_sc_area(['home','brands_heading'],'Section heading — each line on a new row',$c['home']['brands_heading'],2); ?><?php gtvafrik_sc_area(['home','brands_copy'],'Short introduction',$c['home']['brands_copy']); ?><?php gtvafrik_sc_text(['home','brands_cta_text'],'Contact link text',$c['home']['brands_cta_text']); ?><?php gtvafrik_sc_url(['home','brands_cta_url'],'Contact link',$c['home']['brands_cta_url']); ?></div>
+        <div class="gtv-content-row-list" data-repeater="brands"><?php foreach($c['home']['brands'] as $i=>$brand): ?><article class="gtv-content-row"><header><strong>Client logo <?php echo (int)($i+1); ?></strong><button type="button" class="button-link-delete" data-remove-row>Remove</button></header><input type="hidden" name="gtvafrik_site_content[home][brands][<?php echo (int)$i; ?>][image_id]" value="<?php echo (int)$brand['image_id']; ?>" data-gtv-media-id><div class="gtv-content-fields gtv-content-fields--compact"><label class="gtv-content-field"><span>Company name</span><input type="text" name="gtvafrik_site_content[home][brands][<?php echo (int)$i; ?>][name]" value="<?php echo esc_attr($brand['name']); ?>"></label><label class="gtv-content-field"><span>Optional second line</span><input type="text" name="gtvafrik_site_content[home][brands][<?php echo (int)$i; ?>][tagline]" value="<?php echo esc_attr($brand['tagline']); ?>"></label><label class="gtv-content-field"><span>Logo image or image URL</span><div class="gtv-content-inline"><input type="url" name="gtvafrik_site_content[home][brands][<?php echo (int)$i; ?>][image_url]" value="<?php echo esc_attr($brand['image_url']); ?>" data-gtv-media-url><button class="button" type="button" data-gtv-media-select data-media-type="image">Choose logo</button></div><div class="gtv-content-image__preview" data-gtv-media-preview><?php echo $brand['image_url']?'<img src="'.esc_url($brand['image_url']).'" alt="">':'<span>Text logo — no image</span>'; ?></div></label><?php gtvafrik_sc_url(['home','brands',$i,'link'],'Click-through link',$brand['link'],'Leave blank if the logo should not link anywhere.'); ?><label class="gtv-content-check"><input type="checkbox" name="gtvafrik_site_content[home][brands][<?php echo (int)$i; ?>][enabled]" value="1" <?php checked(!empty($brand['enabled'])); ?>> Show this logo</label></div></article><?php endforeach; ?></div><button type="button" class="button" data-add-row="brands">Add client logo</button></div></details>
+        <?php gtvafrik_sc_section('home-trust','05','Trust section','Headline, copy, trust labels, and feature image'); ?><div class="gtv-content-fields"><?php gtvafrik_sc_text(['home','trust_eyebrow'],'Small label',$c['home']['trust_eyebrow']); ?><?php gtvafrik_sc_area(['home','trust_heading'],'Section heading',$c['home']['trust_heading'],2); ?><?php gtvafrik_sc_area(['home','trust_copy'],'Section text',$c['home']['trust_copy']); ?><?php gtvafrik_sc_area(['home','trust_points'],'Labels — one per row',$c['home']['trust_points'],5); ?><?php gtvafrik_sc_image(['home','trust_image_id'],['home','trust_image_url'],'Feature image',$c['home']['trust_image_id'],$c['home']['trust_image_url']); ?><?php gtvafrik_sc_text(['home','trust_image_alt'],'Image description',$c['home']['trust_image_alt']); ?></div></div></details>
+        <?php gtvafrik_sc_section('home-news','06','Newsroom preview','Section title and the button to view all stories'); ?><div class="gtv-content-fields"><?php gtvafrik_sc_text(['home','news_eyebrow'],'Small label',$c['home']['news_eyebrow']); ?><?php gtvafrik_sc_text(['home','news_heading'],'Section heading',$c['home']['news_heading']); ?><?php gtvafrik_sc_text(['home','news_link_text'],'Button text',$c['home']['news_link_text']); ?><?php gtvafrik_sc_url(['home','news_link_url'],'Button link',$c['home']['news_link_url']); ?></div></div></details>
+        <?php gtvafrik_sc_section('home-team','07','Team section','Section title and link to the full team'); ?><div class="gtv-content-fields"><?php gtvafrik_sc_text(['home','team_eyebrow'],'Small label',$c['home']['team_eyebrow']); ?><?php gtvafrik_sc_text(['home','team_heading'],'Section heading',$c['home']['team_heading']); ?><?php gtvafrik_sc_text(['home','team_link_text'],'Button text',$c['home']['team_link_text']); ?><?php gtvafrik_sc_url(['home','team_link_url'],'Button link',$c['home']['team_link_url']); ?></div><p class="gtv-content-hint">To add or edit team members and portraits, use <a href="<?php echo esc_url(admin_url('edit.php?post_type=gtv_team')); ?>">Team Members</a>.</p></div></details>
+        <?php gtvafrik_sc_section('home-contact','08','Contact section','Heading, text, email, and WhatsApp button'); ?><div class="gtv-content-fields"><?php gtvafrik_sc_text(['home','contact_eyebrow'],'Small label',$c['home']['contact_eyebrow']); ?><?php gtvafrik_sc_area(['home','contact_heading'],'Section heading',$c['home']['contact_heading'],2); ?><?php gtvafrik_sc_area(['home','contact_copy'],'Section text',$c['home']['contact_copy']); ?><?php gtvafrik_sc_text(['home','contact_email'],'Contact email',$c['home']['contact_email']); ?><?php gtvafrik_sc_url(['home','contact_whatsapp'],'WhatsApp button link',$c['home']['contact_whatsapp']); ?></div></div></details>
+      </section>
+
+      <section class="gtv-content-page" id="services-page"><header><span>PAGE 02 / HOMEPAGE SECTION</span><h2>Services</h2><p>This content appears under “What we do” on the Home page.</p></header>
+        <?php gtvafrik_sc_section('services-intro','01','Services introduction','Heading, copy, and video',true); ?><div class="gtv-content-fields"><?php gtvafrik_sc_text(['services','eyebrow'],'Small label',$c['services']['eyebrow']); ?><?php gtvafrik_sc_area(['services','heading'],'Section heading',$c['services']['heading'],2); ?><?php gtvafrik_sc_area(['services','intro'],'Introduction',$c['services']['intro']); ?><?php gtvafrik_sc_url(['services','video_url'],'Section video URL',$c['services']['video_url'],'Paste the Media Library video URL.'); ?></div></div></details>
+        <?php foreach($c['services']['cards'] as $i=>$card): gtvafrik_sc_section('service-card-'.$i,'0'.($i+2),'Service card '.($i+1),'Title, tags, description, and optional link'); ?><div class="gtv-content-fields"><?php gtvafrik_sc_text(['services','cards',$i,'heading'],'Card heading',$card['heading']); ?><?php gtvafrik_sc_area(['services','cards',$i,'tags'],'Tags — one per row',$card['tags'],3); ?><?php gtvafrik_sc_area(['services','cards',$i,'description'],'Description',$card['description']); ?><?php gtvafrik_sc_url(['services','cards',$i,'url'],'Optional link',$card['url']); ?></div></div></details><?php endforeach; ?>
+        <?php gtvafrik_sc_section('services-carousel','05','Services image carousel','Choose the images and link/action for each slide'); ?>
+        <div class="gtv-content-row-list" data-repeater="spotlights"><?php foreach($c['services']['spotlights'] as $i=>$slide): ?><article class="gtv-content-row"><header><strong>Carousel image <?php echo (int)($i+1); ?></strong><button type="button" class="button-link-delete" data-remove-row>Remove</button></header><input type="hidden" name="gtvafrik_site_content[services][spotlights][<?php echo (int)$i; ?>][image_id]" value="<?php echo (int)$slide['image_id']; ?>" data-gtv-media-id><div class="gtv-content-fields gtv-content-fields--compact"><label class="gtv-content-field"><span>Image or image URL</span><div class="gtv-content-inline"><input type="url" name="gtvafrik_site_content[services][spotlights][<?php echo (int)$i; ?>][image_url]" value="<?php echo esc_attr($slide['image_url']); ?>" data-gtv-media-url><button class="button" type="button" data-gtv-media-select data-media-type="image">Choose image</button></div><div class="gtv-content-image__preview" data-gtv-media-preview><?php echo $slide['image_url']?'<img src="'.esc_url($slide['image_url']).'" alt="">':'<span>No image selected</span>'; ?></div></label><?php gtvafrik_sc_text(['services','spotlights',$i,'alt'],'Image description',$slide['alt']); ?><?php gtvafrik_sc_url(['services','spotlights',$i,'url'],'Slide link',$slide['url']); ?><label class="gtv-content-field"><span>When clicked</span><select name="gtvafrik_site_content[services][spotlights][<?php echo (int)$i; ?>][action]"><option value="link" <?php selected($slide['action'],'link'); ?>>Open slide link</option><option value="modal" <?php selected($slide['action'],'modal'); ?>>Open Our Pillars pop-up</option><option value="none" <?php selected($slide['action'],'none'); ?>>No action</option></select></label></div></article><?php endforeach; ?></div><button type="button" class="button" data-add-row="spotlights">Add carousel image</button></div></details>
+      </section>
+
+      <section class="gtv-content-page" id="about-page"><header><span>PAGE 03</span><h2>About page</h2><p>Edit the About page sections in WordPress. The block editor lets you change text, images, videos, buttons, and galleries.</p></header><div class="gtv-content-about-card"><div><strong>About page content</strong><p>Open the page editor to change or rearrange its sections.</p></div><a class="button button-primary" href="<?php echo esc_url($about_url); ?>">Edit About page ↗</a></div></section>
+      <div class="gtv-content-save"><p>Save once to publish your changes to all sections above.</p><?php submit_button('Save all changes','primary large','submit',false); ?></div>
+      <template id="gtv-brand-row-template"><article class="gtv-content-row"><header><strong>New client logo</strong><button type="button" class="button-link-delete" data-remove-row>Remove</button></header><input type="hidden" name="gtvafrik_site_content[home][brands][__INDEX__][image_id]" value="0" data-gtv-media-id><div class="gtv-content-fields gtv-content-fields--compact"><label class="gtv-content-field"><span>Company name</span><input type="text" name="gtvafrik_site_content[home][brands][__INDEX__][name]" value=""></label><label class="gtv-content-field"><span>Optional second line</span><input type="text" name="gtvafrik_site_content[home][brands][__INDEX__][tagline]" value=""></label><label class="gtv-content-field"><span>Logo image or image URL</span><div class="gtv-content-inline"><input type="url" name="gtvafrik_site_content[home][brands][__INDEX__][image_url]" value="" data-gtv-media-url><button class="button" type="button" data-gtv-media-select data-media-type="image">Choose logo</button></div><div class="gtv-content-image__preview" data-gtv-media-preview><span>No image selected</span></div></label><label class="gtv-content-field"><span>Click-through link</span><input type="url" name="gtvafrik_site_content[home][brands][__INDEX__][link]" value="" placeholder="https://…"></label><label class="gtv-content-check"><input type="checkbox" name="gtvafrik_site_content[home][brands][__INDEX__][enabled]" value="1" checked> Show this logo</label></div></article></template>
+      <template id="gtv-programming-row-template"><article class="gtv-content-row"><header><strong>Carousel image</strong><button type="button" class="button-link-delete" data-remove-row>Remove</button></header><input type="hidden" name="gtvafrik_site_content[home][programming_items][__INDEX__][image_id]" value="0" data-gtv-media-id><label class="gtv-content-field"><span>Image or image URL</span><div class="gtv-content-inline"><input type="url" name="gtvafrik_site_content[home][programming_items][__INDEX__][image_url]" value="" data-gtv-media-url><button class="button" type="button" data-gtv-media-select data-media-type="image">Choose image</button></div><div class="gtv-content-image__preview" data-gtv-media-preview><span>No image selected</span></div></label><div class="gtv-content-fields gtv-content-fields--compact"><label class="gtv-content-field"><span>Image description</span><input type="text" name="gtvafrik_site_content[home][programming_items][__INDEX__][alt]" value=""></label><label class="gtv-content-field"><span>Slide link</span><input type="url" name="gtvafrik_site_content[home][programming_items][__INDEX__][link]" value="" placeholder="https://…"></label></div></article></template>
+      <template id="gtv-spotlight-row-template"><article class="gtv-content-row"><header><strong>Carousel image</strong><button type="button" class="button-link-delete" data-remove-row>Remove</button></header><input type="hidden" name="gtvafrik_site_content[services][spotlights][__INDEX__][image_id]" value="0" data-gtv-media-id><div class="gtv-content-fields gtv-content-fields--compact"><label class="gtv-content-field"><span>Image or image URL</span><div class="gtv-content-inline"><input type="url" name="gtvafrik_site_content[services][spotlights][__INDEX__][image_url]" value="" data-gtv-media-url><button class="button" type="button" data-gtv-media-select data-media-type="image">Choose image</button></div><div class="gtv-content-image__preview" data-gtv-media-preview><span>No image selected</span></div></label><label class="gtv-content-field"><span>Image description</span><input type="text" name="gtvafrik_site_content[services][spotlights][__INDEX__][alt]" value=""></label><label class="gtv-content-field"><span>Slide link</span><input type="url" name="gtvafrik_site_content[services][spotlights][__INDEX__][url]" value="" placeholder="https://…"></label><label class="gtv-content-field"><span>When clicked</span><select name="gtvafrik_site_content[services][spotlights][__INDEX__][action]"><option value="link">Open slide link</option><option value="modal">Open Our Pillars pop-up</option><option value="none">No action</option></select></label></div></article></template>
       </form>
     </div>
 <?php }
