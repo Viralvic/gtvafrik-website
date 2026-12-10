@@ -453,6 +453,48 @@ body:not(.home) .home-footer{margin-top:0}
 .single-article .comment-respond{background:#fff;border-color:#d7e1ea;color:#14263b}
 .single-article .comment-form input,.single-article .comment-form textarea{color:#14263b;border-color:#cbd8e3}
 .single-article .comment-form .submit{background:#087ab8;border-color:#087ab8;color:#fff}
+
+/* v0.18.1: contain editorial layouts at tablet and phone widths. */
+main.newsroom,main.archive-page,main.single-article{display:block;width:100%;max-width:none;min-width:0;margin:0;box-sizing:border-box;overflow-x:clip}
+.newsroom>.shell,.archive-page>.shell,.single-article>.shell{width:min(calc(100% - 32px),1380px);max-width:1380px;margin-inline:auto;min-width:0}
+.newsroom .post-grid,.archive-page .post-grid,.single-article .post-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.newsroom .post-card,.archive-page .post-card,.single-article .post-card{min-width:0;max-width:100%;overflow:hidden}
+.newsroom .post-card--featured{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(18px,3vw,40px)}
+.newsroom .post-card__content,.archive-page .post-card__content,.single-article .post-card__content{min-width:0;padding:22px 24px 24px}
+.newsroom .post-card__title,.archive-page .post-card__title,.single-article .post-card__title{min-width:0;overflow-wrap:anywhere;line-height:1.12}
+.newsroom .post-card__excerpt,.archive-page .post-card__excerpt,.single-article .post-card__excerpt{display:-webkit-box;white-space:normal;overflow:hidden;text-overflow:ellipsis;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3}
+.newsroom .post-card__image,.archive-page .post-card__image,.single-article .post-card__image{width:100%;min-width:0}
+.newsroom .post-card__image img,.archive-page .post-card__image img,.single-article .post-card__image img{width:100%;max-width:100%;height:100%;object-fit:cover}
+.team-card figure img{object-position:center 8%}
+.team-page__grid .team-card figure{aspect-ratio:4/4.5;max-height:480px;overflow:hidden}
+.team-page__grid .team-card figure img{object-position:center 5%}
+@media(max-width:1023px){
+  .newsroom .post-grid,.archive-page .post-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .newsroom .post-card--featured{grid-template-columns:minmax(0,1fr);gap:0}
+  .newsroom-hero__grid{gap:24px}
+  #chaty-widget,.chaty-widget,.chaty-widget-container,.tawk-min-container,#tidio-chat,#hubspot-messages-iframe-container,.joinchat,.ht-ctc-chat,.wa__btn_popup,iframe[title*="chat" i]{top:auto!important;right:12px!important;bottom:calc(16px + env(safe-area-inset-bottom))!important;transform:none!important}
+}
+@media(max-width:760px){
+  .newsroom>.shell,.archive-page>.shell,.single-article>.shell{width:calc(100% - 32px);margin-inline:16px}
+  .newsroom-hero,.archive-hero{padding-top:44px;padding-bottom:36px}
+  .newsroom-hero__grid{grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+  .newsroom-hero h1,.archive-hero h1{font-size:clamp(2rem,6.8vw,3.25rem);line-height:1.04;max-width:18ch;overflow-wrap:anywhere}
+  .newsroom-hero__grid>p{margin:0;max-width:58ch}
+  .newsroom-featured{padding-bottom:48px}
+  .newsroom .post-grid,.archive-page .post-grid,.single-article .post-grid--related{grid-template-columns:minmax(0,1fr)}
+  .newsroom .post-card--featured{grid-template-columns:minmax(0,1fr);gap:0}
+  .newsroom .post-card--featured .post-card__image{aspect-ratio:16/9}
+  .newsroom .post-card__content,.archive-page .post-card__content,.single-article .post-card__content{padding:18px 18px 20px}
+  .newsroom .post-card--featured .post-card__title{font-size:clamp(1.5rem,5vw,2.25rem)}
+  .newsroom .section-heading{gap:18px}
+  .newsroom .section-heading form{min-width:0;width:100%}
+}
+@media(max-width:640px){
+  .newsroom .post-grid,.archive-page .post-grid,.single-article .post-grid--related{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  .team-page__grid .team-card figure{max-height:440px}
+}
 .sidebar-story__image{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:8px;background:var(--navy2)}
 .sidebar-story__image img{width:100%;height:100%;object-fit:cover}
 .sidebar-story__placeholder{display:grid;place-items:center;height:100%;color:var(--cyan);font-size:.8rem}
