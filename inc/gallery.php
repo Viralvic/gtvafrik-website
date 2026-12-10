@@ -3,7 +3,15 @@ if (!defined('ABSPATH')) exit;
 
 function gtvafrik_gallery_items() {
     $items = get_option('gtvafrik_gallery_items', []);
-    return is_array($items) ? $items : [];
+    if (!is_array($items)) return [];
+    usort($items, function($a, $b) {
+        $a_id = isset($a['id']) ? absint($a['id']) : 0;
+        $b_id = isset($b['id']) ? absint($b['id']) : 0;
+        $a_date = $a_id ? (int) get_post_time('U', true, $a_id) : 0;
+        $b_date = $b_id ? (int) get_post_time('U', true, $b_id) : 0;
+        return $a_date === $b_date ? ($b_id <=> $a_id) : ($b_date <=> $a_date);
+    });
+    return $items;
 }
 function gtvafrik_gallery_version() {
     return hash('sha256', wp_json_encode(gtvafrik_gallery_items()));
@@ -15,29 +23,29 @@ add_action('admin_menu', 'gtvafrik_gallery_menu');
 function gtvafrik_gallery_admin_assets($hook) {
     if ('toplevel_page_gtvafrik-gallery' !== $hook) return;
     wp_enqueue_media();
-    wp_enqueue_script('gtvafrik-gallery-admin', get_template_directory_uri().'/assets/js/gallery-admin.js', ['jquery','jquery-ui-sortable','media-views'], wp_get_theme()->get('Version'), true);
+    wp_enqueue_script('gtvafrik-gallery-admin', get_template_directory_uri().'/assets/js/gallery-admin.js', ['jquery','media-views'], wp_get_theme()->get('Version'), true);
     wp_enqueue_style('gtvafrik-gallery-admin', get_template_directory_uri().'/assets/css/gallery-admin.css', [], wp_get_theme()->get('Version'));
 }
 add_action('admin_enqueue_scripts', 'gtvafrik_gallery_admin_assets');
 function gtvafrik_gallery_admin() {
     if (!current_user_can('edit_pages') || !current_user_can('upload_files')) wp_die('You do not have permission to manage gallery images.'); ?>
     <div class="wrap gtv-gallery-admin">
-      <header class="gtv-gallery-admin__header"><div><p>GTVAFRIK / CONTENT STUDIO</p><h1>Gallery</h1><p>Share moments from our work. Add images, write captions and arrange their order.</p></div><a class="button" href="<?php echo esc_url(home_url('/gallery/')); ?>" target="_blank" rel="noopener">View gallery ↗</a></header>
+      <header class="gtv-gallery-admin__header"><div><p>GTVAFRIK / CONTENT STUDIO</p><h1>Gallery</h1><p>Share moments from our work. Add images and write captions. The newest uploads appear first automatically.</p></div><a class="button" href="<?php echo esc_url(home_url('/gallery/')); ?>" target="_blank" rel="noopener">View gallery ↗</a></header>
       <?php if (isset($_GET['saved'])) : ?><div class="notice notice-success"><p>Gallery saved. Your images are now available on the Gallery page.</p></div><?php endif; ?>
       <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
         <input type="hidden" name="action" value="gtvafrik_save_gallery">
         <input type="hidden" name="gallery_version" value="<?php echo esc_attr(gtvafrik_gallery_version()); ?>">
         <?php wp_nonce_field('gtvafrik_save_gallery'); ?>
-        <div class="gtv-gallery-toolbar"><button type="button" class="button button-primary" id="gtv-gallery-add">Upload / select images</button><span>Drag cards to reorder, or use the arrow buttons. Save to publish changes.</span><button type="submit" class="button button-primary">Save gallery</button></div>
+        <div class="gtv-gallery-toolbar"><button type="button" class="button button-primary" id="gtv-gallery-add">Upload / select images</button><span>Images are ordered by upload date, newest first. Save captions and alt text here.</span><button type="submit" class="button button-primary">Save gallery</button></div>
         <p id="gtv-gallery-status" role="status" aria-live="polite"></p>
         <div class="gtv-gallery-grid" id="gtv-gallery-items">
           <?php foreach (gtvafrik_gallery_items() as $index=>$item) : if (!wp_attachment_is_image($item['id'])) continue; ?>
-          <article class="gtv-gallery-card">
+          <article class="gtv-gallery-card" data-uploaded="<?php echo esc_attr((string)get_post_time('U', true, $item['id'])); ?>">
             <div class="gtv-gallery-preview"><?php echo wp_get_attachment_image($item['id'], 'medium'); ?></div>
             <input type="hidden" data-field="id" name="items[<?php echo (int)$index; ?>][id]" value="<?php echo (int)$item['id']; ?>">
             <label>Caption<input type="text" maxlength="180" data-field="caption" name="items[<?php echo (int)$index; ?>][caption]" value="<?php echo esc_attr($item['caption']); ?>" placeholder="Describe this moment"></label>
             <label>Image description (alt text)<input type="text" maxlength="250" data-field="alt" name="items[<?php echo (int)$index; ?>][alt]" value="<?php echo esc_attr($item['alt']); ?>" placeholder="Describe the image for accessibility"></label>
-            <div class="gtv-gallery-card__actions"><button type="button" class="button" data-move="-1" aria-label="Move image earlier">↑</button><button type="button" class="button" data-move="1" aria-label="Move image later">↓</button><button type="button" class="button" data-remove>Remove from gallery</button></div>
+            <div class="gtv-gallery-card__actions"><button type="button" class="button" data-remove>Remove from gallery</button></div>
           </article>
           <?php endforeach; ?>
         </div>

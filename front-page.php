@@ -1,6 +1,12 @@
 <?php get_header(); ?>
 <?php
-$hero_reel = 'https://gtvafrik.com/wp-content/uploads/2026/09/HEADER-SECTION.mov';
+$site_content = gtvafrik_site_content();
+$home_content = $site_content['home'];
+$services_content = $site_content['services'];
+$hero_reel = $home_content['hero_reel_url'];
+$hero_image = !empty($home_content['hero_image_id']) ? wp_get_attachment_image_url((int)$home_content['hero_image_id'],'large') : '';
+$hero_lines = array_values(array_filter(array_map('trim', preg_split('/\R+/', $home_content['hero_heading']))));
+$service_heading_lines = array_values(array_filter(array_map('trim', preg_split('/\R+/', $services_content['heading']))));
 $proof_items = [
   ['01', 'Citizen Autopsy', 'DOCUMENTARY · PUBLIC INTEREST', 'youtube', 'https://www.youtube-nocookie.com/embed/dK0AzE0KYjI?autoplay=1', 'coral'],
   ['02', "Men's Table", 'ORIGINAL PROGRAMMING · CULTURE', 'video', gtvafrik_media_url('Mens-Table.mp4'), 'cyan'],
@@ -10,30 +16,30 @@ $proof_items = [
 <main id="main">
   <section class="hero shell">
     <div class="hero__copy">
-      <p class="eyebrow">On air from Africa to everywhere</p>
-      <h1><span>Africa's</span><span>story.</span><span class="tint">Uncut,</span><span class="accent">unstoppable.</span></h1>
-      <p class="hero__lede">GTVAFRIK is the media, marketing and advocacy platform helping African businesses, startups and change-makers get seen worldwide.</p>
+      <p class="eyebrow"><?php echo esc_html($home_content['hero_eyebrow']); ?></p>
+      <h1><?php foreach ($hero_lines as $index=>$line) : $class = $index === count($hero_lines)-1 ? 'accent' : ($index === count($hero_lines)-2 ? 'tint' : ''); ?><span<?php echo $class ? ' class="'.esc_attr($class).'"' : ''; ?>><?php echo esc_html($line); ?></span><?php endforeach; ?></h1>
+      <p class="hero__lede"><?php echo esc_html($home_content['hero_lede']); ?></p>
       <div class="hero__actions">
-        <a class="button button--pill" href="<?php echo esc_url(home_url('/book-a-call/')); ?>">Book a Call <span aria-hidden="true">↗</span></a>
-        <button class="reel-trigger" type="button" data-modal="hero-reel-modal"><span class="play-icon" aria-hidden="true">▶</span><strong>Watch the reel</strong></button>
+        <?php if ($home_content['hero_cta_text'] && $home_content['hero_cta_url']) : ?><a class="button button--pill" href="<?php echo esc_url($home_content['hero_cta_url']); ?>"><?php echo esc_html($home_content['hero_cta_text']); ?> <span aria-hidden="true">↗</span></a><?php endif; ?>
+        <?php if ($hero_reel) : ?><button class="reel-trigger" type="button" data-modal="hero-reel-modal"><span class="play-icon" aria-hidden="true">▶</span><strong>Watch the reel</strong></button><?php endif; ?>
       </div>
     </div>
     <div class="hero__visual">
-      <figure class="hero__frame"><?php if ($hero_reel) : ?><video autoplay muted loop playsinline preload="metadata" aria-label="GTVAFRIK production reel"><source src="<?php echo esc_url($hero_reel); ?>"></video><?php endif; ?><span class="hero__wash" aria-hidden="true"></span></figure>
-      <div class="hero__visual-card" aria-hidden="true"><span>54</span><small>countries<br>in frame</small></div>
+      <figure class="hero__frame"><?php if ($hero_reel) : ?><video autoplay muted loop playsinline preload="metadata" aria-label="GTVAFRIK production reel"<?php echo $hero_image ? ' poster="'.esc_url($hero_image).'"' : ''; ?>><source src="<?php echo esc_url($hero_reel); ?>"></video><?php elseif ($hero_image) : ?><img src="<?php echo esc_url($hero_image); ?>" alt="GTVAFRIK homepage feature image"><?php endif; ?><span class="hero__wash" aria-hidden="true"></span></figure>
+      <?php if ($home_content['hero_stat_value'] || $home_content['hero_stat_label']) : ?><div class="hero__visual-card" aria-hidden="true"><span><?php echo esc_html($home_content['hero_stat_value']); ?></span><small><?php echo nl2br(esc_html($home_content['hero_stat_label'])); ?></small></div><?php endif; ?>
       <p class="hero__rotated" aria-hidden="true">The continent in motion</p>
     </div>
   </section>
 
   <section class="section shell" id="services">
-    <div class="what-intro-grid"><div class="what-intro-grid__copy"><p class="eyebrow">/ What we do</p><h2>Not just a message.<br><span class="accent">A movement with momentum.</span></h2><p>We work where culture, media and impact meet, building the strategy, stories and platforms that carry ideas further.</p></div><figure class="what-intro-grid__video"><video autoplay muted loop playsinline controls preload="metadata" src="https://gtvafrik.com/wp-content/uploads/2026/09/WHAT-WE-DO-SECTION-VIDEO.mp4"><a href="https://gtvafrik.com/wp-content/uploads/2026/09/WHAT-WE-DO-SECTION-VIDEO.mp4">Watch the What We Do video</a></video></figure></div>
+    <div class="what-intro-grid"><div class="what-intro-grid__copy"><p class="eyebrow"><?php echo esc_html($services_content['eyebrow']); ?></p><h2><?php foreach ($service_heading_lines as $index=>$line) : ?><span<?php echo $index === count($service_heading_lines)-1 ? ' class="accent"' : ''; ?>><?php echo esc_html($line); ?></span><?php endforeach; ?></h2><p><?php echo esc_html($services_content['intro']); ?></p></div><figure class="what-intro-grid__video"><?php if ($services_content['video_url']) : ?><video autoplay muted loop playsinline controls preload="metadata" src="<?php echo esc_url($services_content['video_url']); ?>"><a href="<?php echo esc_url($services_content['video_url']); ?>">Watch the What We Do video</a></video><?php endif; ?></figure></div>
     <div class="service-list">
-      <article class="service-card service-card--cyan"><span>01</span><div><h3>Make the signal impossible to miss.</h3><ul class="tag-list"><li>Brand strategy</li><li>Campaigns</li><li>Creative direction</li></ul></div><p>We turn sharp ideas into stories people stop for, across screens, cities and conversations.</p></article>
-      <article class="service-card service-card--coral"><span>02</span><div><h3>Give culture a bigger stage.</h3><ul class="tag-list tag-list--coral"><li>Original shows</li><li>Talent partnerships</li><li>Live production</li></ul></div><p>From original formats to live moments, we build programming that puts African voices in the frame.</p></article>
-      <article class="service-card service-card--yellow" id="advocacy"><span>03</span><div><h3>Move people from aware to active.</h3><ul class="tag-list tag-list--yellow"><li>Impact narratives</li><li>Public engagement</li><li>Movement design</li></ul></div><p>Advocacy with a pulse: human campaigns that make complex issues clear, urgent and actionable.</p></article>
+      <?php $service_colors = ['cyan','coral','yellow']; foreach ($services_content['cards'] as $index=>$service) : $color = $service_colors[$index] ?? 'cyan'; $tags = array_slice(array_filter(array_map('trim',preg_split('/\R+/', $service['tags']))),0,8); ?>
+      <article class="service-card service-card--<?php echo esc_attr($color); ?>"<?php echo 2 === $index ? ' id="advocacy"' : ''; ?>><span><?php echo esc_html(str_pad((string)($index+1),2,'0',STR_PAD_LEFT)); ?></span><div><h3><?php if (!empty($service['url'])) : ?><a href="<?php echo esc_url($service['url']); ?>"><?php echo esc_html($service['heading']); ?></a><?php else : echo esc_html($service['heading']); endif; ?></h3><?php if ($tags) : ?><ul class="tag-list<?php echo 'coral' === $color ? ' tag-list--coral' : ('yellow' === $color ? ' tag-list--yellow' : ''); ?>"><?php foreach ($tags as $tag) : ?><li><?php echo esc_html($tag); ?></li><?php endforeach; ?></ul><?php endif; ?></div><p><?php echo esc_html($service['description']); ?></p></article>
+      <?php endforeach; ?>
     </div>
-    <?php $what_cards = [['1.jpg','We Are Active','https://www.facebook.com/share/1DnvGBMPUE/?mibextid=wwXIfr'],['2.jpg','Who We Are','https://www.facebook.com/share/1DnvGBMPUE/?mibextid=wwXIfr'],['3.jpg','Our Pillars','modal']]; ?>
-    <div class="carousel carousel--what" data-carousel><div class="carousel__track what-carousel"><?php foreach ($what_cards as $card) : $image = gtvafrik_media_url($card[0]); if (!$image) continue; ?><?php if ('modal' === $card[2]) : ?><button class="what-carousel__card" type="button" data-modal="pillars-modal"><img src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($card[1]); ?>" loading="lazy"></button><?php else : ?><a class="what-carousel__card" href="<?php echo esc_url($card[2]); ?>"><img src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($card[1]); ?>" loading="lazy"></a><?php endif; ?><?php endforeach; ?></div><div class="carousel__controls carousel__controls--what"><button type="button" data-prev aria-label="Previous carousel image">‹</button><div class="carousel__dots" aria-hidden="true"><span class="is-active"></span><span></span><span></span></div><button type="button" data-next aria-label="Next carousel image">›</button></div></div>
+    <?php $what_fallback_images = ['1.jpg','2.jpg','3.jpg']; ?>
+    <div class="carousel carousel--what" data-carousel><div class="carousel__track what-carousel"><?php foreach ($services_content['spotlights'] as $index=>$card) : $image = !empty($card['image_id']) ? wp_get_attachment_image_url((int)$card['image_id'],'large') : gtvafrik_media_url($what_fallback_images[$index] ?? ''); if (!$image) continue; ?><?php if ('modal' === $card['action']) : ?><button class="what-carousel__card" type="button" data-modal="pillars-modal"><img src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($card['alt']); ?>" loading="lazy"></button><?php elseif ('link' === $card['action'] && !empty($card['url'])) : ?><a class="what-carousel__card" href="<?php echo esc_url($card['url']); ?>"><img src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($card['alt']); ?>" loading="lazy"></a><?php else : ?><div class="what-carousel__card"><img src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($card['alt']); ?>" loading="lazy"></div><?php endif; ?><?php endforeach; ?></div><div class="carousel__controls carousel__controls--what"><button type="button" data-prev aria-label="Previous carousel image">‹</button><div class="carousel__dots" aria-hidden="true"><span class="is-active"></span><span></span><span></span></div><button type="button" data-next aria-label="Next carousel image">›</button></div></div>
   </section>
 
   <section class="section programming" id="programming"><div class="shell programming__inner">
@@ -74,7 +80,7 @@ $proof_items = [
     <?php gtvafrik_contact_form('Booking desk'); ?>
   </div></section>
 </main>
-<dialog class="media-modal" id="hero-reel-modal"><button class="media-modal__close" type="button" aria-label="Close video">×</button><div class="media-modal__stage media-modal__stage--vertical"><?php if ($hero_reel) : ?><video controls playsinline preload="auto" src="<?php echo esc_url($hero_reel); ?>"><a href="<?php echo esc_url($hero_reel); ?>">Open the hero reel</a></video><?php endif; ?></div></dialog>
+<?php if ($hero_reel) : ?><dialog class="media-modal" id="hero-reel-modal"><button class="media-modal__close" type="button" aria-label="Close video">×</button><div class="media-modal__stage media-modal__stage--vertical"><video controls playsinline preload="auto" src="<?php echo esc_url($hero_reel); ?>"><a href="<?php echo esc_url($hero_reel); ?>">Open the hero reel</a></video></div></dialog><?php endif; ?>
 <dialog class="media-modal pillars-modal" id="pillars-modal"><button class="media-modal__close" type="button" aria-label="Close pillars">×</button><div class="pillars-modal__header"><p class="eyebrow">/ Our pillars</p><h2>Explore the MAMMA framework.</h2></div><?php $pillar_cards = [['4.jpg','Media','https://gtvafrik.com/news/'],['5.jpg','Advertising','https://www.instagram.com/gtv_afrik?stkn=bXRldnNhaHBuYXpx'],['6.jpg','Marketing','https://www.instagram.com/gtvafrik_original?stkn=MWx0bW5paWM5MGtxcw=='],['7.jpg','Mobility','https://youtube.com/@gtvafrik?si=JvIAkmukNrkZU-jI'],['8.jpg','Advocacy','https://youtube.com/@gtvafrikoriginal?si=vHEf26I4gNznPtxh']]; ?><div class="carousel pillars-carousel" data-carousel><div class="carousel__track pillars-carousel__track"><?php foreach ($pillar_cards as $pillar) : $pillar_image = gtvafrik_media_url($pillar[0]); if (!$pillar_image) continue; ?><a href="<?php echo esc_url($pillar[2]); ?>"><img src="<?php echo esc_url($pillar_image); ?>" alt="<?php echo esc_attr($pillar[1]); ?>" loading="lazy"><strong><?php echo esc_html($pillar[1]); ?></strong></a><?php endforeach; ?></div><div class="carousel__controls"><button type="button" data-prev aria-label="Previous pillar">‹</button><div class="carousel__dots" aria-hidden="true"><span class="is-active"></span><span></span><span></span><span></span><span></span></div><button type="button" data-next aria-label="Next pillar">›</button></div></div></dialog>
 <dialog class="media-modal" id="proof-modal"><button class="media-modal__close" type="button" aria-label="Close video">×</button><h2></h2><div class="media-modal__stage"></div></dialog>
 <?php get_footer(); ?>

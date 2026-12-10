@@ -375,3 +375,5 @@ function gtvafrik_primary_links() {
 require_once get_template_directory() . '/inc/gallery.php';
 
 require_once get_template_directory() . '/inc/team-import.php';
+
+require_once get_template_directory() . '/inc/site-content-manager.php';
